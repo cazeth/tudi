@@ -142,86 +142,103 @@ mod tests {
     }
 
     #[test]
-    fn from_boundaries_accepts_full_i32_span() {
-        let bounds = Bounds::from_boundaries(i32::MIN, i32::MAX, i32::MAX, i32::MIN);
+    fn from_boundaries_accepts_full_coordinate_span() {
+        let bounds = Bounds::from_boundaries(
+            Coordinate::MIN,
+            Coordinate::MAX,
+            Coordinate::MAX,
+            Coordinate::MIN,
+        );
 
-        check_x_min(bounds, i32::MIN);
-        check_x_max(bounds, i32::MAX);
-        check_y_min(bounds, i32::MIN);
-        check_y_max(bounds, i32::MAX);
+        check_x_min(bounds, Coordinate::MIN);
+        check_x_max(bounds, Coordinate::MAX);
+        check_y_min(bounds, Coordinate::MIN);
+        check_y_max(bounds, Coordinate::MAX);
     }
 
     #[test]
-    fn geometric_x_length_handles_full_coord_span() {
+    fn geometric_x_length_handles_full_coordinate_span() {
         let bounds = Bounds {
             northwest: Coordinate {
-                x: i32::MIN + 1,
+                x: Coordinate::MIN,
                 y: 0,
             },
             southwest: Coordinate {
-                x: i32::MIN + 1,
+                x: Coordinate::MIN,
                 y: 0,
             },
-            northeast: Coordinate { x: i32::MAX, y: 0 },
-            southeast: Coordinate { x: i32::MAX, y: 0 },
+            northeast: Coordinate {
+                x: Coordinate::MAX,
+                y: 0,
+            },
+            southeast: Coordinate {
+                x: Coordinate::MAX,
+                y: 0,
+            },
         };
 
-        check_x_len(bounds, (i32::MAX + i32::MIN - 1) as u32);
+        check_x_len(bounds, u32::from(AxisLength::MAX));
     }
 
     #[test]
-    fn geometric_y_length_handles_full_coord_span() {
+    fn geometric_y_length_handles_full_coordinate_span() {
         let bounds = Bounds {
-            northwest: Coordinate { y: i32::MAX, x: 0 },
-            southwest: Coordinate {
-                y: i32::MIN + 1,
+            northwest: Coordinate {
+                y: Coordinate::MAX,
                 x: 0,
             },
-            northeast: Coordinate { y: i32::MAX, x: 0 },
+            southwest: Coordinate {
+                y: Coordinate::MIN,
+                x: 0,
+            },
+            northeast: Coordinate {
+                y: Coordinate::MAX,
+                x: 0,
+            },
             southeast: Coordinate {
-                y: i32::MIN + 1,
+                y: Coordinate::MIN,
                 x: 0,
             },
         };
-
-        let widened_min: i64 = (i32::MIN + 1) as i64;
-
-        let widened_max: i64 = i32::MAX as i64;
-
-        let geometric_len: u64 = (widened_max - widened_min) as u64;
-        check_y_len(bounds, geometric_len as u32);
+        check_y_len(bounds, u32::from(AxisLength::MAX));
     }
 
     #[test]
     fn x_coordinate_count_supports_full_coordinate_span() {
-        let bounds = Bounds::from_boundaries(i32::MIN + 1, i32::MAX, 0, 0);
+        let bounds = Bounds::from_boundaries(Coordinate::MIN, Coordinate::MAX, 0, 0);
         check_x_count(bounds, u32::MAX as u64);
     }
 
     #[test]
     fn y_coordinate_count_supports_full_coordinate_span() {
-        let bounds = Bounds::from_boundaries(0, 0, i32::MIN + 1, i32::MAX);
+        let bounds = Bounds::from_boundaries(0, 0, Coordinate::MIN, Coordinate::MAX);
         check_y_count(bounds, u32::MAX as u64);
     }
 
     #[test]
     fn max_x_boundary_produces_correct_x_count() {
-        let bounds = Bounds::from_boundaries(0, i32::MAX, 0, 0);
-        let expected_x_count = u64::try_from(i32::MAX).unwrap().checked_add(1).unwrap();
+        let bounds = Bounds::from_boundaries(0, Coordinate::MAX, 0, 0);
+        let expected_x_count = u64::try_from(Coordinate::MAX)
+            .unwrap()
+            .checked_add(1)
+            .unwrap();
         check_x_count(bounds, expected_x_count);
     }
 
     #[test]
     fn max_y_boundary_produces_correct_y_count() {
-        let bounds = Bounds::from_boundaries(0, 0, 0, i32::MAX);
-        let expected_y_count = u64::try_from(i32::MAX).unwrap().checked_add(1).unwrap();
+        let bounds = Bounds::from_boundaries(0, 0, 0, Coordinate::MAX);
+        let expected_y_count = u64::try_from(Coordinate::MAX)
+            .unwrap()
+            .checked_add(1)
+            .unwrap();
         check_y_count(bounds, expected_y_count);
     }
 
     #[test]
     fn longest_y_boundary_produces_correct_y_count() {
-        let bounds = Bounds::from_boundaries(0, 0, i32::MIN + 1, i32::MAX);
-        let expected_y_count = u64::from(i32::MAX.abs_diff(i32::MIN + 1))
+        let bounds = Bounds::from_boundaries(0, 0, Coordinate::MIN, Coordinate::MAX);
+        let expected_y_count = u64::from(Coordinate::MAX.abs_diff(Coordinate::MIN))
             .checked_add(1)
             .unwrap();
         check_y_count(bounds, expected_y_count);
@@ -229,8 +246,8 @@ mod tests {
 
     #[test]
     fn longest_x_boundary_produces_correct_x_count() {
-        let bounds = Bounds::from_boundaries(i32::MIN + 1, i32::MAX, 0, 0);
-        let expected_x_count = u64::from(i32::MAX.abs_diff(i32::MIN + 1))
+        let bounds = Bounds::from_boundaries(Coordinate::MIN, Coordinate::MAX, 0, 0);
+        let expected_x_count = u64::from(Coordinate::MAX.abs_diff(Coordinate::MIN))
             .checked_add(1)
             .unwrap();
         check_x_count(bounds, expected_x_count);
@@ -297,8 +314,8 @@ mod tests {
     #[test]
     fn to_grid_like_out_of_bounds() {
         check_to_grid_like!([(0,0), (0,0)] with [5,5] has out of bounds pos (5,-5));
-        check_to_grid_like!([(i32::MIN+1, i32::MAX), (0, 0)] with [u32::MAX -1,u32::MAX-1] has out of bounds pos (i32::MAX, i32::MIN+1));
-        check_to_grid_like!([(i32::MAX, i32::MIN+1), (i32::MAX, i32::MIN+1)] with [0,0] is within bounds);
+        check_to_grid_like!([(Coordinate::MIN, Coordinate::MAX), (0, 0)] with [u32::MAX -1,u32::MAX-1] has out of bounds pos (Coordinate::MAX,Coordinate::MIN));
+        check_to_grid_like!([(Coordinate::MAX,Coordinate::MIN), (Coordinate::MAX,Coordinate::MIN)] with [0,0] is within bounds);
         check_to_grid_like!([(0,0), (0,0)] with [0,0] is within bounds);
         check_to_grid_like!([(0,0), (0,0)] with [1,1] has out of bounds pos (1, -1));
         check_to_grid_like!([(0,0), (10,-10)] with [5,5] is within bounds);
