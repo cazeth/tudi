@@ -14,6 +14,15 @@ pub trait Positioned {
         self.position().y
     }
 
+    /// The Manhattan distance between `self` and the origin.
+    ///
+    /// # Examples
+    /// ```
+    /// use tudi::Coordinate;
+    /// use tudi::Positioned;
+    /// let coordinate = Coordinate { x: 5 , y : 5};
+    /// assert_eq!(coordinate.manhattan_distance_to_origin(), 10);
+    /// ```
     fn manhattan_distance_to_origin(&self) -> u64 {
         u64::from(self.x_coordinate().unsigned_abs())
             + u64::from(self.y_coordinate().unsigned_abs())
@@ -37,7 +46,7 @@ pub trait Positioned {
             + u64::from(self.y_coordinate().abs_diff(coord.y_coordinate()))
     }
 
-    /// The immediately surrounding coordinates to self, not including
+    /// The immediately surrounding coordinates to `self`, not including
     /// diagonals.
     ///
     /// See also [`Positioned::euclid_neighbors()`]
@@ -64,7 +73,7 @@ pub trait Positioned {
         result
     }
 
-    /// The immediately surrounding coordinates to self, including diagonals.
+    /// The immediately surrounding coordinates to `self`, including diagonals.
     ///
     /// See also [`Positioned::manhattan_neighbors()`]
     ///
@@ -99,7 +108,7 @@ pub trait Positioned {
         result
     }
 
-    /// Subtract a coordinate from self.
+    /// Subtract a coordinate from `self`.
     ///
     /// Note that this method returns the signed difference rather than the absolute x/y distances.
     fn difference<C: Positioned>(&self, other: &C) -> Coordinate
@@ -109,7 +118,7 @@ pub trait Positioned {
         *self.position() - *other.position()
     }
 
-    /// The [`AbsoluteDirection`] from self to another coordinate.
+    /// The [`AbsoluteDirection`] from `self` to another coordinate.
     ///
     /// If the direction is an exact absolute direction (for instance, straight north), the method returns `(Some(AbsoluteDirection), None)`. If the direction is a combination of directions, such as northwest, the method returns `(Some(North), Some(West))`. If the target is at the same position as the source, the method returns `(None, None)`.
     fn direction_toward<C: Positioned>(
