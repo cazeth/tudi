@@ -55,10 +55,10 @@ pub trait Positioned {
     /// assert!(!pos.manhattan_neighbors().contains(&Coordinate {x: 1, y : 1}));
     /// ```
     fn manhattan_neighbors(&self) -> Vec<Coordinate> {
-        let mut result: Vec<Coordinate> = Vec::new();
         use AbsoluteDirection::*;
+        let mut result: Vec<Coordinate> = Vec::new();
         for direction in [North, East, South, West] {
-            result.push(self.coordinate_in_direction(direction, AxisLength::from(1_u8)))
+            result.push(self.coordinate_in_direction(direction, AxisLength::from(1_u8)));
         }
 
         result
@@ -81,10 +81,10 @@ pub trait Positioned {
     /// assert!(pos.euclid_neighbors().contains(&Coordinate {x: 1, y : 1}));
     /// ```
     fn euclid_neighbors(&self) -> Vec<Coordinate> {
-        let mut result: Vec<Coordinate> = Vec::new();
         use AbsoluteDirection::*;
+        let mut result: Vec<Coordinate> = Vec::new();
         for direction in [North, East, South, West] {
-            result.push(self.coordinate_in_direction(direction, AxisLength::from(1_u8)))
+            result.push(self.coordinate_in_direction(direction, AxisLength::from(1_u8)));
         }
 
         for first_direction in [North, South] {
@@ -92,7 +92,7 @@ pub trait Positioned {
                 result.push(
                     self.coordinate_in_direction(first_direction, AxisLength::from(1_u8))
                         .coordinate_in_direction(second_direction, AxisLength::from(1_u8)),
-                )
+                );
             }
         }
 
@@ -131,7 +131,7 @@ pub trait Positioned {
             } else {
                 return (Some(AbsoluteDirection::West), None);
             }
-        };
+        }
 
         let first_direction = if target.y_coordinate() > self.y_coordinate() {
             Some(AbsoluteDirection::North)
