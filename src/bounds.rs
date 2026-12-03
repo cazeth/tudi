@@ -20,6 +20,11 @@ impl Bounds {
     /// Creates bounds from two boundaries along each axis.
     ///
     /// The boundary arguments may be provided in either order.
+    ///
+    /// # Panics
+    ///
+    /// This method panics when any of the provided boundary positions do not fit inside a [`Coordinate`].
+    ///
     pub fn from_boundaries(
         first_x_boundary: i32,
         second_x_boundary: i32,
@@ -30,6 +35,18 @@ impl Bounds {
         let x_max = first_x_boundary.max(second_x_boundary);
         let y_min = first_y_boundary.min(second_y_boundary);
         let y_max = first_y_boundary.max(second_y_boundary);
+
+        #[allow(
+            clippy::absurd_extreme_comparisons,
+            reason = "This check is useful to keep future changes in sync, if Coordinate::MIN or Coordinate::MAX were to change in future."
+        )]
+        if x_min < Coordinate::MIN
+            || x_max > Coordinate::MAX
+            || y_min < Coordinate::MIN
+            || y_max > Coordinate::MAX
+        {
+            panic!("Provided coordinates are out of bounds")
+        }
 
         Self {
             northwest: Coordinate { x: x_min, y: y_max },
