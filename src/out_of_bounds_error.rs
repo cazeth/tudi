@@ -46,10 +46,8 @@ impl OutOfBoundsError {
     /// coordinate, only a single direction and a position in that direction.
     pub fn with_single_direction(axis_coordinate: i128, direction: AbsoluteDirection) -> Self {
         let (x, y) = match direction {
-            AbsoluteDirection::East => (Some(axis_coordinate), None),
-            AbsoluteDirection::West => (Some(axis_coordinate), None),
-            AbsoluteDirection::South => (None, Some(axis_coordinate)),
-            AbsoluteDirection::North => (None, Some(axis_coordinate)),
+            AbsoluteDirection::East | AbsoluteDirection::West => (Some(axis_coordinate), None),
+            AbsoluteDirection::South | AbsoluteDirection::North => (None, Some(axis_coordinate)),
         };
 
         Self {
@@ -128,7 +126,7 @@ impl OutOfBoundsError {
                     }
                 }
             }
-        };
+        }
         None
     }
 
@@ -144,7 +142,7 @@ impl OutOfBoundsError {
         let location = match (self.position(), self.x, self.y) {
             (Some(pos), _, _) => format!("({}, {})", pos.x_coordinate(), pos.y_coordinate()),
             (None, Some(x), None) => format!("x: {x}"),
-            (None, Some(x), Some(y)) => format!("({}, {})", x, y),
+            (None, Some(x), Some(y)) => format!("({x}, {y})"),
             (None, None, Some(y)) => format!("y: {y}"),
             (None, None, None) => unreachable!(),
         };
