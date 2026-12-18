@@ -136,6 +136,17 @@ impl TryFrom<AxisCount> for u32 {
     }
 }
 
+/// An error related to an `AxisCount`.
+///
+/// # Capacity
+///
+/// This type is able to represent errors caused by user attempts to create an `AxisCount` from a `count
+/// <= u64::MAX`. If `count >u64::MAX`, the error simply reports that the user tried to create an
+/// axis `count >= u64::MAX` (rather than the exact value of count, as it otherwise does).
+/// This error behaves similarly for negative `counts < i64::MIN`.
+///
+/// When constructing this error, it is recommended to clamp `counts > u64::MAX` to `u64::MAX` and
+/// `counts < i64::MIN`  to `i64::MIN`.
 // TRADEOFF: A decision was made to store positive count errors as u64s, even though there might be
 // situations where unsigned 128 bit values cause an error, most likely via a usize on a 128-bit target.
 //
