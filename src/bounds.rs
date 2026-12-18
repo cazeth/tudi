@@ -25,16 +25,11 @@ impl Bounds {
     ///
     /// This method panics when any of the provided boundary positions do not fit inside a [`Coordinate`].
     ///
-    pub fn from_boundaries(
-        first_x_boundary: i32,
-        second_x_boundary: i32,
-        first_y_boundary: i32,
-        second_y_boundary: i32,
-    ) -> Self {
-        let x_min = first_x_boundary.min(second_x_boundary);
-        let x_max = first_x_boundary.max(second_x_boundary);
-        let y_min = first_y_boundary.min(second_y_boundary);
-        let y_max = first_y_boundary.max(second_y_boundary);
+    pub fn from_boundaries(x1: i32, x2: i32, y1: i32, y2: i32) -> Self {
+        let x_min = x1.min(x2);
+        let x_max = x1.max(x2);
+        let y_min = y1.min(y2);
+        let y_max = y1.max(y2);
 
         #[allow(
             clippy::absurd_extreme_comparisons,
