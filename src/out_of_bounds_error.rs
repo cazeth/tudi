@@ -190,7 +190,6 @@ mod tests {
             error.second_out_of_bounds_direction(),
             Some(AbsoluteDirection::East)
         );
-        dbg!(&error);
         assert_eq!(error.position().unwrap().x_coordinate(), 10);
         assert_eq!(error.position().unwrap().y_coordinate(), -5);
     }
