@@ -27,20 +27,21 @@ impl OriginCenteredBounds {
     ///
     /// The method creates a origin-centered region from a x- and y-count pair.
     pub fn new(x_count: AxisCount, y_count: AxisCount) -> Self {
-        let x_max = (x_count.as_u32() / 2) as i32;
-        let x_min = if x_count.as_u32() % 2 == 0 {
-            -((x_count.as_u32() / 2) as i32) + 1
-        } else {
-            -((x_count.as_u32() / 2) as i32)
-        };
+        fn min_max_from_count(count: AxisCount) -> [i32; 2] {
+            let max: i32 = (count.as_u32() / 2)
+                .try_into()
+                .expect("fits because of division by 2");
 
-        let y_max = (y_count.as_u32() / 2) as i32;
+            let min = if count.as_u32() % 2 == 0 {
+                -(i32::try_from(count.as_u32() / 2).expect("fits because of division by 2")) + 1
+            } else {
+                -(i32::try_from(count.as_u32() / 2).expect("fits because of division by 2"))
+            };
+            [min, max]
+        }
 
-        let y_min = if y_count.as_u32() % 2 == 0 {
-            -((y_count.as_u32() / 2) as i32) + 1
-        } else {
-            -((y_count.as_u32() / 2) as i32)
-        };
+        let [x_min, x_max] = min_max_from_count(x_count);
+        let [y_min, y_max] = min_max_from_count(y_count);
 
         Self(Bounds::from_boundaries(x_min, x_max, y_min, y_max))
     }
