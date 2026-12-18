@@ -32,7 +32,7 @@ impl AxisCount {
 
     #[cfg(test)]
     pub(crate) fn from_u64_unchecked(count: u64) -> Self {
-        assert!(count > 0 && count <= u32::MAX as u64);
+        assert!(count > 0 && count <= u64::from(u32::MAX));
         let value: u32 = u32::try_from(count).unwrap();
         Self(value)
     }
@@ -65,7 +65,7 @@ impl From<NonZeroU32> for AxisCount {
 
 impl From<AxisCount> for u64 {
     fn from(value: AxisCount) -> Self {
-        value.0 as u64
+        value.0.into()
     }
 }
 
@@ -79,9 +79,9 @@ macro_rules! try_from_unsigned {
                     let count = count as u64;
                     if count == 0 {
                         Err(AxisCountError::Zero)
-                    } else if count > u32::MAX as u64 {
+                    } else if count > u64::from(u32::MAX) {
                         Err(AxisCountError::TooLarge(count))
-                    } else if count == u32::MAX as u64 {
+                    } else if count == u64::from(u32::MAX) {
                         Ok(AxisCount::MAX)
                     } else {
                         Ok(AxisCount(count as u32 ))
