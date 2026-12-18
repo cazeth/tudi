@@ -136,16 +136,43 @@ impl TryFrom<AxisCount> for u32 {
     }
 }
 
+// TRADEOFF: A decision was made to store positive count errors as u64s, even though there might be
+// situations where unsigned 128 bit values cause an error, most likely via a usize on a 128-bit target.
+//
+// The downside is that it makes AxisCountError unable to report the exact
+// count value that caused the error for counts > u64::MAX.
+//
+// The benefit is that AxisCountError can store a u64 instead of a u128 internally, which
+// benefits a vast majority of users by making the Error type smaller.
+//
+// Similarly, it was decided to store negative values as i64s instead of i128s.
+// This results in the corresponding behavior for counts < i64::MIN
 #[derive(Debug, Error, Clone, PartialEq)]
 #[non_exhaustive]
 #[error("Axis Count Error")]
 pub enum AxisCountError {
-    #[error("Tried to create an axis count that was too large {0}")]
+    #[error("Tried to create an axis count that was greater than AxisCount::MAX. Count was {}", describe_large_count(*.0))]
     TooLarge(u64),
     #[error("Tried to create a zero axis count")]
     Zero,
-    #[error("Tried to create an axis count from a negative number {0}")]
+    #[error("Tried to create an axis count from a negative number. Count was {}", describe_small_count(*.0))]
     Negative(i64),
+}
+
+fn describe_large_count(count: u64) -> String {
+    if count == u64::MAX {
+        ">= u64::MAX".to_string()
+    } else {
+        format!("{}", count)
+    }
+}
+
+fn describe_small_count(count: i64) -> String {
+    if count == i64::MIN {
+        "<= i64::MIN".to_string()
+    } else {
+        format!("{}", count)
+    }
 }
 
 #[cfg(test)]
