@@ -100,12 +100,12 @@ macro_rules! try_from_signed {
 
                 fn try_from(count: $number_type) -> Result<Self, Self::Error> {
                     if count < 0 {
-                        return Err(AxisCountError::Negative(count as i64))
-                    } else if count as u64 > u32::MAX as u64 {
-                        return Err(AxisCountError::TooLarge(count as u64))
-                    } else {
-                        AxisCount::try_from(count as u64)
-                    }
+                        return Err(AxisCountError::Negative(i64::try_from(count).unwrap_or(i64::MIN)));
+                    };
+
+                    let count = u64::try_from(count).map_err(|_| AxisCountError::TooLarge(u64::MAX))?;
+
+                    AxisCount::try_from(count)
                 }
             }
         )+
