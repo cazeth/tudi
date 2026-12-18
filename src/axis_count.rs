@@ -76,7 +76,7 @@ macro_rules! try_from_unsigned {
                 type Error = AxisCountError;
 
                 fn try_from(count: $number_type) -> Result<Self, Self::Error> {
-                    let count = count as u64;
+                    let count = u64::try_from(count).unwrap_or(u64::MAX);
                     if count == 0 {
                         Err(AxisCountError::Zero)
                     } else if count > u64::from(u32::MAX) {
@@ -84,7 +84,7 @@ macro_rules! try_from_unsigned {
                     } else if count == u64::from(u32::MAX) {
                         Ok(AxisCount::MAX)
                     } else {
-                        Ok(AxisCount(count as u32 ))
+                        Ok(AxisCount(u32::try_from(count).expect("bounds already checked")))
                     }
                 }
             }
