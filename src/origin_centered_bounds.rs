@@ -10,10 +10,11 @@ use thiserror::Error;
 ///
 /// for both x,y-axes:
 ///
-/// - For an axis with an odd or zero count, `max=-min`
-/// - For an axis with a non-zero even count, `max=-min+1`
+/// - For an axis with an odd count, `max=-min`
+/// - For an axis with an even count, `max=-min+1`
 ///
-/// , the count being the number of integer points inclusively contained on the axis.
+/// , the count being the number of integer points inclusively contained on the axis. A count must
+/// be non-zero.
 ///
 /// For example:
 /// - `(x_min = -2, x_max = 2)` is valid since it has an odd count (5) and `x_max=-x_min`.
