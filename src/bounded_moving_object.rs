@@ -29,18 +29,8 @@ impl BoundedMovingObject {
     /// origin. If not, it is set to the northwest corner.
     ///
     /// For each axis, the function checks which of the provided boundaries for an axis is the smallest and sets the minimum boundary to it and the other one to the maximum boundary.
-    fn new(
-        first_x_boundary: i32,
-        second_x_boundary: i32,
-        first_y_boundary: i32,
-        second_y_boundary: i32,
-    ) -> Self {
-        let bounds = Bounds::from_boundaries(
-            first_x_boundary,
-            second_x_boundary,
-            first_y_boundary,
-            second_y_boundary,
-        );
+    fn new(x1: i32, x2: i32, y1: i32, y2: i32) -> Self {
+        let bounds = Bounds::from_boundaries(x1, x2, y1, y2);
 
         let current_pos = if bounds.is_within_bounds(&Coordinate::default()) {
             Coordinate::default()
