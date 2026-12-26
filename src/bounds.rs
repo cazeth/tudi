@@ -248,6 +248,20 @@ mod tests {
     }
 
     #[test]
+    #[should_panic]
+    fn max_x_length_with_expansion_panic() {
+        let mut bounds = Bounds::from_boundaries(Coordinate::MIN, Coordinate::MAX, 0, 0);
+        bounds.expand_in_direction(AbsoluteDirection::East);
+    }
+
+    #[test]
+    #[should_panic]
+    fn max_y_length_with_expansion_panic() {
+        let mut bounds = Bounds::from_boundaries(0, 0, Coordinate::MIN, Coordinate::MAX);
+        bounds.expand_in_direction(AbsoluteDirection::North);
+    }
+
+    #[test]
     fn longest_y_boundary_produces_correct_y_count() {
         let bounds = Bounds::from_boundaries(0, 0, Coordinate::MIN, Coordinate::MAX);
         let expected_y_count = u64::from(Coordinate::MAX.abs_diff(Coordinate::MIN))
