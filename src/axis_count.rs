@@ -118,7 +118,7 @@ try_from_signed!(i8, i16, i32, isize, i64);
 impl std::fmt::Display for AxisCount {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         if self.0 == u32::MAX {
-            write!(f, "{}", u32::MAX as u64)
+            write!(f, "{}", u64::from(u32::MAX))
         } else {
             write!(f, "{}", self.0)
         }
