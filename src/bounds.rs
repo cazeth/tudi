@@ -51,6 +51,13 @@ impl Bounds {
         }
     }
 
+    /// Expand the bounds in the provided `AbsoluteDirection`.
+    ///
+    /// # Panics
+    ///
+    /// This method panics when the resulting length in the expanded direction would be greater than
+    /// [`AxisLength::MAX`].
+    ///
     pub fn expand_in_direction(&mut self, dir: AbsoluteDirection) {
         for c in self.mut_coordinates_facing_direction(&dir) {
             *c = c.coordinate_in_direction(dir, AxisLength::from(1_u8));
