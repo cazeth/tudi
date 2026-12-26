@@ -170,48 +170,14 @@ mod tests {
 
     #[test]
     fn geometric_x_length_handles_full_coordinate_span() {
-        let bounds = Bounds {
-            northwest: Coordinate {
-                x: Coordinate::MIN,
-                y: 0,
-            },
-            southwest: Coordinate {
-                x: Coordinate::MIN,
-                y: 0,
-            },
-            northeast: Coordinate {
-                x: Coordinate::MAX,
-                y: 0,
-            },
-            southeast: Coordinate {
-                x: Coordinate::MAX,
-                y: 0,
-            },
-        };
+        let bounds = Bounds::from_boundaries(Coordinate::MIN, Coordinate::MAX, 0, 0);
 
         check_x_len(bounds, u32::from(AxisLength::MAX));
     }
 
     #[test]
     fn geometric_y_length_handles_full_coordinate_span() {
-        let bounds = Bounds {
-            northwest: Coordinate {
-                y: Coordinate::MAX,
-                x: 0,
-            },
-            southwest: Coordinate {
-                y: Coordinate::MIN,
-                x: 0,
-            },
-            northeast: Coordinate {
-                y: Coordinate::MAX,
-                x: 0,
-            },
-            southeast: Coordinate {
-                y: Coordinate::MIN,
-                x: 0,
-            },
-        };
+        let bounds = Bounds::from_boundaries(0, 0, Coordinate::MIN, Coordinate::MAX);
         check_y_len(bounds, u32::from(AxisLength::MAX));
     }
 
