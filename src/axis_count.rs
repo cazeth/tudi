@@ -174,7 +174,7 @@ fn describe_large_count(count: u64) -> String {
     if count == u64::MAX {
         ">= u64::MAX".to_string()
     } else {
-        format!("{}", count)
+        format!("{count}")
     }
 }
 
@@ -182,7 +182,7 @@ fn describe_small_count(count: i64) -> String {
     if count == i64::MIN {
         "<= i64::MIN".to_string()
     } else {
-        format!("{}", count)
+        format!("{count}")
     }
 }
 
