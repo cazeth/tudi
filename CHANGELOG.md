@@ -1,3 +1,50 @@
+## [0.4.2] - 2026-12-27
+
+### Bug Fixes
+
+- *(bounds)* Update from_boundaries to check min and max
+- *(axis-count-error)* Fix handling of counts >= u64::MAX, <= i64::MIN
+- *(axis-count)* Change try_from_unsigned! to support better errors
+
+### Refactor
+
+- *(positioned)* Misc refactor to satisfy pedantic clippy
+- *(out-of-bounds-error)* Clippy changes
+- *(origin-centered-bounds)* Refactor fn new
+- *(out-of-bounds-error)* Remove dbg statement
+- *(axis-count)* Refactor try_from_signed!
+- *(axis-count)* Replace as with .into()
+- *(bounds)* Rename function argument for fn from_boundaries
+- *(bounded-moving-object)* Rename function arguments for fn new
+- *(axis-count)* Replace as with from
+- *(axis-count)* Change string formatting for clippy
+- *(bounds)* Use Bounds::from_boundaries for construction in tests
+- *(grid)* Simplify match arm
+- *(min-max)* Derive Clone & Copy for internal enum MinMax
+- *(grid)* Merge identical match arms in test helper
+- *(clone-grid)* Remove unnecessary semicolons
+- *(generic-grid)* Remove unnecessary semicolons
+- *(grid-iter)* Remove unnecessary semicolon
+
+### Documentation
+
+- Fix typo in CHANGELOG
+- *(positioned)* Misc doc improvements and additions
+- *(turn-error)* Fix typo
+- *(axis-count-error)* Add docs
+- *(origin-centered-bounds)* Fix overview docs
+- *(Bounds)* Document Bounds::expand_in_direction
+- *(bounded)* Fix doc backticks
+- *(bounded-moving-object)* Fix doc backticks
+- *(coordinate)* Fix doc backticks
+- *(bounded-moving-object)* Fix doc backticks in tests
+- Add breaking change notation to CHANGELOG
+
+### Testing
+
+- *(bounds)* Fix test bounds to use Coordinate::MIN/MAX instead of i32::MIN/MAX
+- *(bounds)* Add unit tests for panic for Bounds::expand_in_direction
+
 ## [0.4.1] - 2026-11-09
 
 ### Features
