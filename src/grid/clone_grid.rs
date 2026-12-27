@@ -22,7 +22,7 @@ impl<T: Clone> Grid<T> {
     ) -> Result<Grid<T>, GridCreationError> {
         if input.is_empty() {
             return Err(GridCreationError::Empty);
-        };
+        }
 
         let mut char_data = input
             .lines()
@@ -49,7 +49,7 @@ impl<T: Clone> PartialEq for Grid<T> {
         // check meta.
         if self.x_count() != other.x_count() || self.y_count() != other.y_count() {
             return false;
-        };
+        }
         self.iter()
             .zip(other.iter())
             .all(|((_, a), (_, b))| a.is_some() == b.is_some())
