@@ -51,7 +51,7 @@ impl<'a, T> Iterator for GridIter<'a, T> {
             .move_in_absolute_direction(AbsoluteDirection::South, AxisLength::from(1_u8))
         {
             self.current.set_current_x_to_x_min();
-        };
+        }
 
         Some(result)
     }
