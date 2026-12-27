@@ -374,13 +374,13 @@ mod tests {
     ///
     /// For instance:
     ///
-    /// check_movement!([(-5,5), (5,-5)], l 3 => (-3,0))
+    /// `check_movement!([(-5,5), (5,-5)], l 3 => (-3,0))`
     ///
     /// asserts that an object walking three steps to west from the origin in a ten-by-ten bounded region ends up at (-3,0).
     ///
     /// You can also provide the starting point:
     ///
-    /// check_movement!([(-5,5), (5,-5)], start (5,0), l 5 => (0,0))
+    /// `check_movement!([(-5,5), (5,-5)], start (5,0), l 5 => (0,0))`
     ///
     /// starts at (5,0) and walks back to the origin.
     ///
