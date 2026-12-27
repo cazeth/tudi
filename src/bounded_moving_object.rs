@@ -23,7 +23,7 @@ pub struct BoundedMovingObject {
 }
 
 impl BoundedMovingObject {
-    /// A new BoundedMovingObject.
+    /// A new `BoundedMovingObject`.
     ///
     /// If the origin is in bounds, the marker is set to the
     /// origin. If not, it is set to the northwest corner.
@@ -215,7 +215,7 @@ impl BoundedMovingObject {
         Ok(boundary)
     }
 
-    /// Create a BoundedMovingObject from a [Bounded].
+    /// Create a `BoundedMovingObject` from a [`Bounded`].
     ///
     // This is a standalone rather than implementing From<Bounded> since this results in
     // conflicting blanket implementation in core (since BoundedMovingObject itself implements
