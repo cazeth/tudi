@@ -9,6 +9,36 @@
 - [**breaking**] Replace u32 with AxisLength as function arguments in Positioned::coordinate_in_direction and BoundedMovingObject::move_in_current_direction
 - *(out-of-bounds-error)* Add method with_single_direction
 - *(out-of-bounds-error)* Add method add_second_direction
+- *(grid)* [**breaking**] Remove new
+- *(bounded-moving-object)* [**breaking**] Rename move_in_current_direction_and_return_new_pos
+- *(grid)* [**breaking**] Remove print_properties
+- *(grid)* [**breaking**] Rename iter_new to iter
+- *(grid)* [**breaking**] Rename iter_mut_new to iter_mut
+- *(grid)* [**breaking**] Rename iter_mut_elements_new to iter_mut_elements
+- *(grid)* [**breaking**] Rename iter_elements_new to iter_elements
+- *(AxisCount)* [**breaking**] Change PartialEq and PartialOrd impls
+- *(Bounded)* [**breaking**] Return AxisLength for geometric lengths
+- *(AxisCount)* [**breaking**] Remove method as_u64
+- *(grid)* [**breaking**] Rename transpose_new
+- *(grid)* [**breaking**] Rename get_mut_element
+- *(dynamically-bounded)* [**breaking**] Change trait error type
+- *(bounded-moving-object)* [**breaking**] Change error return type for fn turn_toward
+- *(bounded-moving-object)* [**breaking**] Return turn direction by value in turn_toward
+- *(bounded-moving-object)* [**breaking**] Rename fn get_signed_boundary_in_direction
+- *(Bounds)* [**breaking**] Remove deprecated fn new
+- *(coordinate)* [**breaking**] Remove move_in_direction
+- *(moving_object)* [**breaking**] Replace u32 with AxisLength for move_in_current_direction
+- *(coordinate)* [**breaking**] Remove Coordinate::coordinate_in_direction
+- *(moving-object)* [**breaking**] Remove fn get_sum_of_coordinates
+- *(out-of-bounds-error)* [**breaking**] Change fn position to return Option<Coordinate>
+- *(bounded)* [**breaking**] Replace u32 with AxisLength in fn to_grid_like
+- *(bounded)* [**breaking**] Change return type in to_matrix_like
+- *(positioned)* [**breaking**] Update fn manhattan_distance_to
+- *(positioned)* [**breaking**] Change fn manhattan_distance_to_origin
+- *(positioned)* [**breaking**] Change fn signature of fn on_opposite_sides_of_row
+- *(positioned)* [**breaking**] Change fn signature in fn on_opposite_sides_of_column
+- *(positioned)* [**breaking**] Change fn signature of fn direction_toward
+- *(positioned)* [**breaking**] Change fn signature of fn difference
 
 ### Bug Fixes
 
@@ -164,6 +194,15 @@
 - *(bounds)* Deprecate legacy constructor
 - *(bounded-moving-object)* Derive Copy
 - *(Direction)* Create Vertical and HorizontalDirection
+- *(GridCreationError)* [**breaking**] Improve GridCreationError
+- *(grid)* [**breaking**] Validate bounds and return VerticalDirection in expand_at_row
+- [**breaking**] Replace usize with AxisCount in constructors
+- *(bounded)* [**breaking**] Change x/y-count to return AxisCount
+- *(bounded)* [**breaking**] Change x/y-geometric_len to return u32
+- *(bounded)* [**breaking**] Redo coordinate_to_index to return a u64
+- *(bounded)* [**breaking**] Update to_matrix_like to return u32
+- *(bounded)* [**breaking**] Change to_grid_like to have argument u32 instead of usize
+- *(bounded)* [**breaking**] Change index_to_coordinate to accept u64
 
 ### 🐛 Bug Fixes
 
@@ -267,6 +306,8 @@
 
 - [**breaking**] Change usize to u32 in signatures for multiple methods
 - *(Bounded)* Add provided method bounded_neighbors_to
+- *(Grid)* [**breaking**] Replace fn print_element_status with element_status
+- *(Grid)* [**breaking**] Replace from_str_to_unwrapped_with_borrowed_map with from_str_by_map
 
 ### 🚜 Refactor
 
