@@ -303,6 +303,7 @@ impl MaybeOriginBounded for BoundedMovingObject {
     }
 }
 
+#[derive(Clone, Copy)]
 enum MinMax {
     Min,
     Max,
