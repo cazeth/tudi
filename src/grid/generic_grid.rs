@@ -226,11 +226,9 @@ impl<T> Grid<T> {
 
     pub fn iter(&self) -> GridIter<'_, T> {
         match self.performance_tuning {
-            PerformanceTuning::Auto => self.iter_new_memory(),
+            PerformanceTuning::Auto | PerformanceTuning::Memory => self.iter_new_memory(),
 
             PerformanceTuning::Speed => self.iter_new_speed(),
-
-            PerformanceTuning::Memory => self.iter_new_memory(),
         }
     }
 
