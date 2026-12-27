@@ -374,7 +374,7 @@ pub trait Bounded: BoundSeal {
     /// The iterator only returns coordinates that are within bounds. Thus an input coordinate on the border would typically yield an iterator with a smaller count than an element in the
     /// center.
     /// If the input point is outside the bounds, the iterator returns empty.
-    /// See also [Bounded::bounded_neighbors]
+    /// See also [`Bounded::bounded_neighbors`]
     fn bounded_neighbors_to<C: Positioned>(
         &self,
         coordinate: C,
