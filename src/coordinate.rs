@@ -27,7 +27,7 @@ impl Coordinate {
 
     /// The smallest allowed value along an axis.
     ///
-    /// This value is i32::MIN + 1
+    /// This value is `i32::MIN + 1`
     pub const MIN: i32 = i32::MIN + 1;
 
     /// Checks if the coordinate is above a row. If the coordinate is on the row the function returns true.
