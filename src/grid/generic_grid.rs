@@ -409,7 +409,7 @@ impl<T> Grid<T> {
                 },
                 None,
             )));
-        };
+        }
 
         let top_add = self.add_row();
 
@@ -584,7 +584,7 @@ impl<T> Grid<T> {
                 result.push('#');
             } else {
                 result.push('.')
-            };
+            }
 
             if index.x_coordinate() == self.x_max_boundary()
                 && index.y_coordinate() != self.y_min_boundary()
@@ -661,13 +661,13 @@ impl<T> TryFrom<Vec<Vec<Option<T>>>> for Grid<T> {
                 second_row_index: invalid_row_index,
                 second_row_count: invalid_row_count.len() as u64,
             });
-        };
+        }
 
         if first_row_len as u32 > AxisCount::MAX.as_u32() {
             return Err(GridCreationError::CountTooLarge {
                 count: first_row_len as u64,
             });
-        };
+        }
 
         if value.len() as u32 > AxisCount::MAX.as_u32() {
             {
