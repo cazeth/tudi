@@ -1084,8 +1084,8 @@ pub mod tests {
         let res = grid.move_element_in_direction(&c, direction);
 
         match (expected, res.clone()) {
-            (ExpectedMoveResponse::Valid, Ok(_)) => {}
-            (ExpectedMoveResponse::Collision, Err(GridError::CollisionError)) => {}
+            (ExpectedMoveResponse::Valid, Ok(_))
+            | (ExpectedMoveResponse::Collision, Err(GridError::CollisionError)) => {}
             (
                 ExpectedMoveResponse::OutOfBounds,
                 Err(GridError::OutOfBoundsError(out_of_bounds_error)),
