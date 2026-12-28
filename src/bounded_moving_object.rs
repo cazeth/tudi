@@ -525,6 +525,20 @@ mod tests {
             }
         }
 
+        #[track_caller]
+        fn invalid_set(
+            input: &mut BoundedMovingObject,
+            direction: AbsoluteDirection,
+            boundary: i32,
+        ) {
+            match direction {
+                AbsoluteDirection::North => assert!(input.set_y_max_boundary(boundary).is_err()),
+                AbsoluteDirection::East => assert!(input.set_x_max_boundary(boundary).is_err()),
+                AbsoluteDirection::West => assert!(input.set_x_min_boundary(boundary).is_err()),
+                AbsoluteDirection::South => assert!(input.set_y_min_boundary(boundary).is_err()),
+            }
+        }
+
         #[test]
         fn valid_upwards_expansion() {
             let mut pos = create_at_origin();
@@ -555,6 +569,30 @@ mod tests {
             valid_set(&mut pos, AbsoluteDirection::West, -1);
             check_x_count(&pos, 2);
             check_x_min(&pos, -1);
+        }
+
+        #[test]
+        fn invalid_y_max_below_position() {
+            let mut pos = create_at_origin();
+            invalid_set(&mut pos, AbsoluteDirection::North, -1);
+        }
+
+        #[test]
+        fn invalid_y_min_above_position() {
+            let mut pos = create_at_origin();
+            invalid_set(&mut pos, AbsoluteDirection::South, 1);
+        }
+
+        #[test]
+        fn invalid_x_max_below_position() {
+            let mut pos = create_at_origin();
+            invalid_set(&mut pos, AbsoluteDirection::East, -1);
+        }
+
+        #[test]
+        fn invalid_x_min_above_position() {
+            let mut pos = create_at_origin();
+            invalid_set(&mut pos, AbsoluteDirection::West, 1);
         }
     }
 
