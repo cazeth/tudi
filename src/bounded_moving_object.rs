@@ -431,15 +431,10 @@ mod tests {
         (@one $object:ident s) => {$object.set_current_direction(crate::AbsoluteDirection::South);};
         (@one $object:ident e) => {$object.set_current_direction(crate::AbsoluteDirection::East);};
         (@one $object:ident w) => {$object.set_current_direction(crate::AbsoluteDirection::West);};
-        (@one $object:ident 1) => {$object.move_in_current_direction(AxisLength::from(1_u8));};
-        (@one $object:ident 2) => {$object.move_in_current_direction(AxisLength::from(2_u8));};
-        (@one $object:ident 3) => {$object.move_in_current_direction(AxisLength::from(3_u8));};
-        (@one $object:ident 4) => {$object.move_in_current_direction(AxisLength::from(4_u8));};
-        (@one $object:ident 5) => {$object.move_in_current_direction(AxisLength::from(5_u8));};
-        (@one $object:ident 6) => {$object.move_in_current_direction(AxisLength::from(6_u8));};
-        (@one $object:ident 7) => {$object.move_in_current_direction(AxisLength::from(7_u8));};
-        (@one $object:ident 8) => {$object.move_in_current_direction(AxisLength::from(8_u8));};
-        (@one $object:ident 9) => {$object.move_in_current_direction(AxisLength::from(9_u8));};
+        (@one $object:ident $steps:literal) => {{
+            let steps: u8 = $steps;
+            $object.move_in_current_direction(AxisLength::from(steps));
+        }};
         ($object:ident, $($instruction:tt)*) => {{
             $( execute!(@one $object $instruction);)*
         }};
