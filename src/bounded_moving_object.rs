@@ -514,22 +514,21 @@ mod tests {
 
         fn valid_set(
             input: &mut BoundedMovingObject,
-            axis: Axis,
-            minmax: MinMax,
+            direction: AbsoluteDirection,
             boundary: i32,
         ) -> i32 {
-            match (axis, minmax) {
-                (Axis::Y, MinMax::Max) => input.set_y_max_boundary(boundary).unwrap(),
-                (Axis::X, MinMax::Max) => input.set_x_max_boundary(boundary).unwrap(),
-                (Axis::X, MinMax::Min) => input.set_x_min_boundary(boundary).unwrap(),
-                (Axis::Y, MinMax::Min) => input.set_y_min_boundary(boundary).unwrap(),
+            match direction {
+                AbsoluteDirection::North => input.set_y_max_boundary(boundary).unwrap(),
+                AbsoluteDirection::East => input.set_x_max_boundary(boundary).unwrap(),
+                AbsoluteDirection::West => input.set_x_min_boundary(boundary).unwrap(),
+                AbsoluteDirection::South => input.set_y_min_boundary(boundary).unwrap(),
             }
         }
 
         #[test]
         fn valid_upwards_expansion() {
             let mut pos = create_at_origin();
-            valid_set(&mut pos, Axis::Y, MinMax::Max, 1);
+            valid_set(&mut pos, AbsoluteDirection::North, 1);
             check_y_count(&pos, 2);
             check_y_max(&pos, 1);
         }
@@ -537,7 +536,7 @@ mod tests {
         #[test]
         fn valid_downwards_expansion() {
             let mut pos = create_at_origin();
-            valid_set(&mut pos, Axis::Y, MinMax::Min, -1);
+            valid_set(&mut pos, AbsoluteDirection::South, -1);
             check_y_count(&pos, 2);
             check_y_min(&pos, -1);
         }
@@ -545,7 +544,7 @@ mod tests {
         #[test]
         fn valid_right_expansion() {
             let mut pos = create_at_origin();
-            valid_set(&mut pos, Axis::X, MinMax::Max, 1);
+            valid_set(&mut pos, AbsoluteDirection::East, 1);
             check_x_count(&pos, 2);
             check_x_max(&pos, 1);
         }
@@ -553,7 +552,7 @@ mod tests {
         #[test]
         fn valid_left_expansion() {
             let mut pos = create_at_origin();
-            valid_set(&mut pos, Axis::X, MinMax::Min, -1);
+            valid_set(&mut pos, AbsoluteDirection::West, -1);
             check_x_count(&pos, 2);
             check_x_min(&pos, -1);
         }
