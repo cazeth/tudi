@@ -1,5 +1,4 @@
 use crate::AbsoluteDirection;
-use crate::Axis;
 use crate::AxisLength;
 use crate::Coordinate;
 use crate::DynamicallyBounded;
@@ -161,57 +160,43 @@ impl BoundedMovingObject {
         self.coordinates_in_direction_from(self.position(), direction)
     }
 
-    fn set_boundary(&mut self, axis: Axis, minmax: MinMax, boundary: i32) -> Result<i32, String> {
-        let [previous_min, previous_max, pos] = match axis {
-            Axis::Y => [
-                self.bounds.y_min_boundary(),
-                self.bounds.y_max_boundary(),
-                self.current_pos.y,
-            ],
-            Axis::X => [
-                self.bounds.x_min_boundary(),
-                self.bounds.x_max_boundary(),
-                self.current_pos.x,
-            ],
+    fn set_boundary(&mut self, direction: AbsoluteDirection, boundary: i32) -> Result<i32, String> {
+        use AbsoluteDirection::{East, North, South, West};
+
+        let opposite_boundary = self.bound_in_direction(&direction.inverse());
+        let pos = match direction {
+            North | South => self.current_pos.y,
+            East | West => self.current_pos.x,
         };
 
-        let [new_min, new_max] = match minmax {
-            MinMax::Min => {
-                if previous_max < boundary {
+        match direction {
+            South | West => {
+                if opposite_boundary < boundary {
                     return Err("New min greater than previous min".to_string());
                 } else if pos < boundary {
                     return Err("Current x-position smaller than new min!".to_string());
-                } else {
-                    [boundary, previous_max]
                 }
             }
-
-            MinMax::Max => {
-                if previous_min > boundary {
+            North | East => {
+                if opposite_boundary > boundary {
                     return Err("New max smaller than previous min!".to_string());
                 } else if pos > boundary {
                     return Err("Current y-position greater than new max".to_string());
-                } else {
-                    [previous_min, boundary]
                 }
             }
-        };
+        }
 
-        let new_bounds = match axis {
-            Axis::Y => Bounds::from_boundaries(
-                self.bounds.x_min_boundary(),
-                self.bounds.x_max_boundary(),
-                new_min,
-                new_max,
-            ),
-            Axis::X => Bounds::from_boundaries(
-                new_min,
-                new_max,
-                self.bounds.y_min_boundary(),
-                self.bounds.y_max_boundary(),
-            ),
+        let x_min = self.bounds.x_min_boundary();
+        let x_max = self.bounds.x_max_boundary();
+        let y_min = self.bounds.y_min_boundary();
+        let y_max = self.bounds.y_max_boundary();
+
+        self.bounds = match direction {
+            North => Bounds::from_boundaries(x_min, x_max, y_min, boundary),
+            South => Bounds::from_boundaries(x_min, x_max, boundary, y_max),
+            East => Bounds::from_boundaries(x_min, boundary, y_min, y_max),
+            West => Bounds::from_boundaries(boundary, x_max, y_min, y_max),
         };
-        self.bounds = new_bounds;
         Ok(boundary)
     }
 
@@ -303,28 +288,22 @@ impl MaybeOriginBounded for BoundedMovingObject {
     }
 }
 
-#[derive(Clone, Copy)]
-enum MinMax {
-    Min,
-    Max,
-}
-
 impl DynamicallyBounded for BoundedMovingObject {
     type Error = String;
     fn set_y_max_boundary(&mut self, boundary: i32) -> Result<i32, String> {
-        self.set_boundary(Axis::Y, MinMax::Max, boundary)
+        self.set_boundary(AbsoluteDirection::North, boundary)
     }
 
     fn set_y_min_boundary(&mut self, boundary: i32) -> Result<i32, String> {
-        self.set_boundary(Axis::Y, MinMax::Min, boundary)
+        self.set_boundary(AbsoluteDirection::South, boundary)
     }
 
     fn set_x_max_boundary(&mut self, boundary: i32) -> Result<i32, String> {
-        self.set_boundary(Axis::X, MinMax::Max, boundary)
+        self.set_boundary(AbsoluteDirection::East, boundary)
     }
 
     fn set_x_min_boundary(&mut self, boundary: i32) -> Result<i32, String> {
-        self.set_boundary(Axis::X, MinMax::Min, boundary)
+        self.set_boundary(AbsoluteDirection::West, boundary)
     }
 }
 
