@@ -577,22 +577,6 @@ trait BoundSeal {
     fn y_max_seal(&self) -> i32;
 }
 
-pub trait OriginCenteredBounded {
-    fn x_count(&self) -> u32;
-
-    fn y_count(&self) -> u32;
-}
-
-impl<T: OriginCenteredBounded> OriginCenteredBounded for &T {
-    fn x_count(&self) -> u32 {
-        T::x_count(self)
-    }
-
-    fn y_count(&self) -> u32 {
-        T::y_count(self)
-    }
-}
-
 impl<T: BoundSeal> Bounded for T {
     fn x_min_boundary(&self) -> i32 {
         self.x_min_seal()
