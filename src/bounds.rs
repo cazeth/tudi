@@ -2,13 +2,12 @@ use crate::AbsoluteDirection;
 use crate::AxisLength;
 use crate::Coordinate;
 use crate::Positioned;
-use crate::bounded::Bounded;
 use crate::bounded::MaybeOriginBounded;
 use crate::bounded::MaybeOriginCentered;
 use crate::bounded::OriginCenteredness;
 
 /// A bounded region.
-#[derive(Debug, Clone, Copy, Hash)]
+#[derive(Debug, Clone, Copy, Hash, PartialEq)]
 pub struct Bounds {
     northwest: Coordinate,
     southwest: Coordinate,
@@ -96,15 +95,6 @@ impl Bounds {
     }
 }
 
-impl<B: Bounded> PartialEq<B> for Bounds {
-    fn eq(&self, other: &B) -> bool {
-        other.x_min_boundary() == self.x_min_boundary()
-            && other.x_max_boundary() == self.x_max_boundary()
-            && other.y_max_boundary() == self.y_max_boundary()
-            && other.y_min_boundary() == self.y_min_boundary()
-    }
-}
-
 impl OriginCenteredness for Bounds {
     type Distinguisher = MaybeOriginCentered;
 }
@@ -130,6 +120,7 @@ impl MaybeOriginBounded for Bounds {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::bounded::Bounded;
     use crate::bounded::test::check_x_count;
     use crate::bounded::test::check_x_len;
     use crate::bounded::test::check_x_max;
