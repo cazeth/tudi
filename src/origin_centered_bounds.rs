@@ -20,7 +20,7 @@ use thiserror::Error;
 /// - `(x_min = -2, x_max = 2)` is valid since it has an odd count (5) and `x_max=-x_min`.
 /// - `(x_min = -1, x_max = 2)` is valid since it has an even count (4) and `x_max=-x_min+1`.
 ///
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct OriginCenteredBounds(Bounds);
 
 impl OriginCenteredBounds {
@@ -77,15 +77,6 @@ impl OriginCenteredBounds {
 
     pub fn y_count(&self) -> AxisCount {
         OriginBounded::y_count(self)
-    }
-}
-
-impl<B: Bounded> PartialEq<B> for OriginCenteredBounds {
-    fn eq(&self, other: &B) -> bool {
-        other.x_min_boundary() == self.x_min_boundary()
-            && other.x_max_boundary() == self.x_max_boundary()
-            && other.y_max_boundary() == self.y_max_boundary()
-            && other.y_min_boundary() == self.y_min_boundary()
     }
 }
 
