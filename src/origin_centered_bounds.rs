@@ -20,7 +20,7 @@ use thiserror::Error;
 /// - `(x_min = -2, x_max = 2)` is valid since it has an odd count (5) and `x_max=-x_min`.
 /// - `(x_min = -1, x_max = 2)` is valid since it has an even count (4) and `x_max=-x_min+1`.
 ///
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct OriginCenteredBounds(Bounds);
 
 impl OriginCenteredBounds {
