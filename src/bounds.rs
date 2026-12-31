@@ -7,7 +7,7 @@ use crate::bounded::MaybeOriginCentered;
 use crate::bounded::OriginCenteredness;
 
 /// A bounded region.
-#[derive(Debug, Clone, Copy, Hash, PartialEq)]
+#[derive(Debug, Clone, Copy, Hash, PartialEq, Eq)]
 pub struct Bounds {
     northwest: Coordinate,
     southwest: Coordinate,
