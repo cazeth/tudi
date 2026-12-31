@@ -8,10 +8,10 @@ use crate::Positioned;
 use crate::RelativeDirection;
 use crate::TurnError;
 use crate::bounded::Bounded;
+use crate::bounded::Bounds;
 use crate::bounded::MaybeOriginBounded;
 use crate::bounded::MaybeOriginCentered;
 use crate::bounded::OriginCenteredness;
-use crate::bounds::Bounds;
 
 /// A bounded movable object that occupies a single point.
 #[derive(Clone, Debug, Copy)]

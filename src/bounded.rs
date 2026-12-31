@@ -1,3 +1,9 @@
+mod bounds;
+mod origin_centered_bounds;
+
+pub use bounds::Bounds;
+pub use origin_centered_bounds::OriginCenteredBounds;
+
 use crate::AbsoluteDirection;
 use crate::AxisCount;
 use crate::AxisLength;
@@ -596,6 +602,7 @@ impl<T: BoundSeal> Bounded for T {
 #[cfg(test)]
 pub mod test {
     use super::Bounded;
+    pub(crate) use super::origin_centered_bounds::tests::assert_origin_centered;
     use crate::AbsoluteDirection;
     use crate::AxisCount;
     use crate::Coordinate;

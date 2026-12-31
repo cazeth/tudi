@@ -62,7 +62,7 @@ pub mod tests {
     use crate::Bounded;
     use crate::Coordinate;
     use crate::GridCreationError;
-    use crate::origin_centered_bounds::tests::assert_origin_centered;
+    use crate::bounded::test::assert_origin_centered;
     use itertools::Itertools;
 
     /// Checks that element doesn't panic for any coordinate in bounds.
